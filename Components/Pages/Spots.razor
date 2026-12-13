@@ -1,4 +1,6 @@
 @page "/spots"
+@using SmartParkingAdmin.Models
+@using SmartParkingAdmin.Services
 @inject IAdminApi Api
 <h1>Parking spots</h1>
 @if(error is not null){<p class="error">@error</p>}<EditForm Model="edit" OnValidSubmit="Save"><DataAnnotationsValidator/><label>Facility <InputText @bind-Value="edit.FacilityName"/></label><label>Spot number <InputText @bind-Value="edit.SpotNumber"/></label><label>Status <InputSelect @bind-Value="edit.Status"><option>Available</option><option>Booked</option><option>In Use</option><option>Unavailable</option></InputSelect></label><label><InputCheckbox @bind-Value="edit.IsAccessible"/> Accessible spot</label><button type="submit">Save spot</button><button type="button" @onclick="Reset">Clear</button></EditForm>

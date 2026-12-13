@@ -1,4 +1,6 @@
 @page "/prices"
+@using SmartParkingAdmin.Models
+@using SmartParkingAdmin.Services
 @inject IAdminApi Api
 <h1>Parking prices</h1>
 @if(error is not null){<p class="error">@error</p>}<EditForm Model="edit" OnValidSubmit="Save"><DataAnnotationsValidator/><label>Facility <InputText @bind-Value="edit.FacilityName"/></label><label>Price per hour <InputNumber @bind-Value="edit.PricePerHour"/></label><label>Currency <InputText @bind-Value="edit.Currency"/></label><button type="submit">Save price</button><button type="button" @onclick="Reset">Clear</button></EditForm>
